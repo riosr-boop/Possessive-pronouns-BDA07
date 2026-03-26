@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Possessives & Whose — Grammar Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f7f4;
+    --cream: #f2ede4;
+    --ink: #1a1612;
+    --ink-soft: #4a453e;
+    --ink-lighter: #8a847c;
+    --accent: #d4522a;
+    --accent-light: #f0e4de;
+    --accent-lighter: #faf3f0;
+    --green: #2a7a4b;
+    --green-light: #e0f0e8;
+    --blue: #1e5fa8;
+    --blue-light: #e3edf8;
+    --gold: #c8970a;
+    --gold-light: #fdf4d8;
+    --border: #e8e2d9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0;
+    height: 60px;
+    overflow-x: auto;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    padding: 0 1rem;
+    height: 60px;
+    display: flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  nav .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-right: 1.5rem;
+    border: none;
+    flex-shrink: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(212,82,42,.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 75% 30%, rgba(200,151,10,.15) 0%, transparent 55%);
+  }
+  .hero-inner { position: relative; max-width: 780px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    letter-spacing: -.01em;
+  }
+  .hero h1 span { color: #e8a07a; }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.75);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    justify-content: center;
+  }
+  .hero-pills span {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 3.5rem 0 1.6rem;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .section-header h2 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    margin-bottom: 1.2rem;
+  }
+  .card.accent-card {
+    background: var(--accent-lighter);
+    border-color: rgba(212,82,42,.2);
+  }
+  .card.blue-card {
+    background: var(--blue-light);
+    border-color: rgba(30,95,168,.2);
+  }
+  .card.green-card {
+    background: var(--green-light);
+    border-color: rgba(42,122,75,.2);
+  }
+  .card.gold-card {
+    background: var(--gold-light);
+    border-color: rgba(200,151,10,.25);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: .7rem;
+    color: var(--ink);
+  }
+  .card p { color: var(--ink-soft); margin-bottom: .5rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* ── BIG DEFINITION ── */
+  .definition-box {
+    border-left: 4px solid var(--accent);
+    padding: 1.2rem 1.6rem;
+    background: var(--accent-lighter);
+    border-radius: 0 10px 10px 0;
+    margin: 1.2rem 0;
+  }
+  .definition-box .def-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .4rem;
+  }
+  .definition-box p { font-size: 1.05rem; color: var(--ink); font-weight: 500; }
+
+  /* ── EXAMPLE SENTENCE ── */
+  .example {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1rem 1.4rem;
+    margin: .7rem 0;
+    display: flex; align-items: flex-start; gap: .8rem;
+  }
+  .example-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: .1rem;
+  }
+  .example p { margin: 0; color: var(--ink); }
+  .example p strong { color: var(--accent); font-weight: 600; }
+  .example .note {
+    font-size: .85rem;
+    color: var(--ink-lighter);
+    margin-top: .3rem;
+    font-style: italic;
+  }
+
+  /* ── FORMULA BOX ── */
+  .formula {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.2rem 1.6rem;
+    margin: 1rem 0;
+    font-family: 'DM Mono', monospace;
+    font-size: .95rem;
+    line-height: 1.8;
+  }
+  .formula .f-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    margin-bottom: .5rem;
+  }
+  .formula .highlight { color: #e8a07a; }
+  .formula .highlight2 { color: #7ec8e3; }
+  .formula .highlight3 { color: #b5e8a0; }
+
+  /* ── COMPARISON TABLE ── */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .cmp-table th {
+    background: var(--ink);
+    color: var(--white);
+    padding: .75rem 1.1rem;
+    text-align: left;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .cmp-table td {
+    padding: .75rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: .95rem;
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  .cmp-table tr:last-child td { border-bottom: none; }
+  .cmp-table tr:nth-child(even) td { background: var(--off-white); }
+  .cmp-table td strong { color: var(--accent); font-weight: 600; }
+
+  /* ── INTERACTIVE EXAMPLES ── */
+  .reveal-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: .8rem;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .reveal-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(212,82,42,.1); }
+  .reveal-header {
+    padding: 1rem 1.4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--white);
+    user-select: none;
+  }
+  .reveal-question { font-weight: 500; color: var(--ink); font-size: .98rem; }
+  .reveal-toggle {
+    width: 28px; height: 28px;
+    background: var(--off-white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    transition: transform .3s, background .2s;
+    flex-shrink: 0;
+  }
+  .reveal-card.open .reveal-toggle { transform: rotate(45deg); background: var(--accent-light); }
+  .reveal-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    padding: 0 1.4rem;
+    background: var(--accent-lighter);
+  }
+  .reveal-card.open .reveal-body {
+    max-height: 300px;
+    padding: 1rem 1.4rem;
+  }
+  .reveal-body p { color: var(--ink-soft); font-size: .95rem; }
+  .reveal-body strong { color: var(--accent); }
+
+  /* ── EXERCISES ── */
+  .exercise-block {
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .exercise-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .ex-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 10px;
+  }
+
+  .fill-item {
+    margin-bottom: 1.1rem;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+  .fill-item input[type="text"] {
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+    padding: 2px 4px;
+    width: 140px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .fill-item input:focus { border-bottom-color: var(--accent); }
+  .fill-item input.correct { border-bottom-color: var(--green); color: var(--green); }
+  .fill-item input.incorrect { border-bottom-color: #c0392b; color: #c0392b; }
+
+  .check-btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: .6rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    margin-top: .8rem;
+  }
+  .check-btn:hover { background: #bc4520; }
+  .check-btn:active { transform: scale(.98); }
+
+  .ex-result {
+    margin-top: .8rem;
+    font-size: .9rem;
+    font-weight: 600;
+    padding: .5rem .9rem;
+    border-radius: 6px;
+    display: none;
+  }
+  .ex-result.show { display: block; }
+  .ex-result.good { background: var(--green-light); color: var(--green); }
+  .ex-result.bad { background: #fde8e8; color: #c0392b; }
+
+  /* ── DRAG & DROP (WORD ORDER) ── */
+  .word-sort {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    padding: .8rem;
+    min-height: 54px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    transition: border-color .2s, background .2s;
+  }
+  .word-sort.drag-over { border-color: var(--accent); background: var(--accent-lighter); }
+  .word-chip {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: .9rem;
+    cursor: grab;
+    user-select: none;
+    transition: background .2s, transform .1s;
+  }
+  .word-chip:active { cursor: grabbing; transform: scale(1.05); background: var(--accent); }
+
+  /* ── TEST SECTION ── */
+  .test-wrap {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    margin: 3rem 0 1rem;
+  }
+  .test-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: .4rem;
+    color: var(--white);
+  }
+  .test-subtitle { color: rgba(255,255,255,.6); font-size: .95rem; margin-bottom: 1.8rem; }
+
+  .test-progress {
+    display: flex; gap: 4px; margin-bottom: 1.8rem; flex-wrap: wrap;
+  }
+  .prog-dot {
+    width: 22px; height: 6px;
+    background: rgba(255,255,255,.15);
+    border-radius: 3px;
+    transition: background .3s;
+  }
+  .prog-dot.answered { background: var(--accent); }
+  .prog-dot.correct { background: var(--green); }
+  .prog-dot.wrong { background: #e05555; }
+
+  .q-block {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: .9rem;
+    transition: border-color .2s;
+  }
+  .q-block.answered { border-color: rgba(255,255,255,.25); }
+  .q-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: .5rem;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .q-text em { color: #e8a07a; font-style: normal; font-weight: 600; }
+
+  .options {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+  }
+  @media(max-width:500px){ .options { grid-template-columns: 1fr; } }
+
+  .opt-btn {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.85);
+    border-radius: 8px;
+    padding: .65rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .opt-btn:hover:not(:disabled) { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+  .opt-btn.selected { background: rgba(212,82,42,.3); border-color: var(--accent); color: #fff; }
+  .opt-btn.correct-ans { background: rgba(42,122,75,.35); border-color: #4caf80; color: #a0e8c0; }
+  .opt-btn.wrong-ans { background: rgba(192,57,43,.3); border-color: #e05555; color: #f5a0a0; }
+  .opt-btn:disabled { cursor: default; }
+
+  .show-results-btn {
+    display: flex; align-items: center; justify-content: center; gap: .6rem;
+    width: 100%;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    letter-spacing: .03em;
+    transition: background .2s, transform .1s;
+  }
+  .show-results-btn:hover { background: #bc4520; }
+  .show-results-btn:active { transform: scale(.99); }
+  .show-results-btn:disabled { background: rgba(255,255,255,.15); cursor: not-allowed; }
+
+  .results-panel {
+    display: none;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .results-panel.show { display: block; }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .score-big span { color: var(--accent); }
+  .score-label { color: rgba(255,255,255,.6); font-size: .95rem; margin-bottom: 1.2rem; }
+  .score-message {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .score-bar-wrap {
+    background: rgba(255,255,255,.1);
+    border-radius: 8px;
+    height: 10px;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+  .score-bar {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent), #e8a07a);
+    width: 0%;
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .score-breakdown {
+    display: flex; justify-content: center; gap: 2rem; margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .breakdown-item { text-align: center; }
+  .breakdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+  .breakdown-num.g { color: #4caf80; }
+  .breakdown-num.b { color: #e05555; }
+  .breakdown-label { font-size: .8rem; color: rgba(255,255,255,.5); }
+
+  /* ── TIPS ── */
+  .tip-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin: 1.2rem 0;
+  }
+  @media(max-width:560px){ .tip-row { grid-template-columns: 1fr; } }
+  .tip-card {
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid;
+  }
+  .tip-card.do { background: var(--green-light); border-color: rgba(42,122,75,.25); }
+  .tip-card.dont { background: #fde8e8; border-color: rgba(192,57,43,.2); }
+  .tip-card .tip-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: .5rem;
+  }
+  .tip-card.do .tip-label { color: var(--green); }
+  .tip-card.dont .tip-label { color: #c0392b; }
+  .tip-card p { font-size: .92rem; color: var(--ink-soft); }
+  .tip-card p strong { color: var(--ink); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* ── STICKY QUIZ PROGRESS ── */
+  .quiz-sticky {
+    position: sticky;
+    top: 60px;
+    z-index: 90;
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: .5rem 1.5rem;
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    font-size: .85rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .quiz-sticky.visible { display: flex; }
+  .quiz-sticky-bar { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .quiz-sticky-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--off-white);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2rem;
+    font-size: .85rem;
+    color: var(--ink-lighter);
+    margin-top: 3rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp .6s ease both; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .22s; }
+  .delay-3 { animation-delay: .34s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Grammar Guide</a>
+  <a href="#whose">Whose</a>
+  <a href="#poss-nouns">Possessive Nouns</a>
+  <a href="#singular">Singular</a>
+  <a href="#plural">Plural</a>
+  <a href="#poss-pronouns">Possessive Pronouns</a>
+  <a href="#exercises">Exercises</a>
+  <a href="#test">Test</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag fade-up">English Grammar</div>
+    <h1 class="fade-up delay-1">Master <span>Possessives</span><br>& "Whose" Questions</h1>
+    <p class="fade-up delay-2">Learn how to show ownership, ask the right questions, and sound natural in English — step by step, with real examples.</p>
+    <div class="hero-pills fade-up delay-3">
+      <span>📌 Whose</span>
+      <span>🏷️ Possessive Nouns</span>
+      <span>👤 Singular & Plural</span>
+      <span>💬 Possessive Pronouns</span>
+      <span>✏️ Exercises</span>
+      <span>🎯 15-Question Test</span>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — WHOSE
+══════════════════════════════════════════════ -->
+<div class="section-header" id="whose">
+  <span class="section-num">01</span>
+  <h2>Questions with <em>"Whose"</em></h2>
+</div>
+
+<!-- What is it? -->
+<div class="definition-box">
+  <div class="def-label">What is "Whose"?</div>
+  <p>"Whose" is a question word we use to ask <strong>who something belongs to</strong>.</p>
+</div>
+
+<div class="card">
+  <h3>🤔 Think of it this way…</h3>
+  <p>When you see a bag on a chair and wonder who it belongs to, you ask: <strong>"Whose bag is this?"</strong></p>
+  <p>You are asking about <strong>ownership</strong> — who owns that thing.</p>
+</div>
+
+<!-- Why do we use it? -->
+<div class="card accent-card">
+  <h3>💡 Why do we use "Whose"?</h3>
+  <p>We use "whose" because we need to find out <strong>who the owner is</strong>. Without "whose," you can only ask <em>what</em> something is, not <em>who it belongs to</em>.</p>
+</div>
+
+<!-- When to use it -->
+<div class="card blue-card">
+  <h3>📅 When do we use "Whose"?</h3>
+  <p>Use "whose" whenever you want to know the <strong>owner or possessor</strong> of something — a person, an animal, or even an idea.</p>
+</div>
+
+<!-- Where to use it -->
+<div class="card green-card">
+  <h3>📍 Where does "Whose" go in a sentence?</h3>
+  <p>"Whose" <strong>always comes at the beginning</strong> of a question, right before the noun (the thing that belongs to someone).</p>
+</div>
+
+<!-- Formula -->
+<div class="formula">
+  <div class="f-label">Formula</div>
+  <span class="highlight">Whose</span> + <span class="highlight2">noun</span> + <span class="highlight3">is / are / was / were</span> + subject?
+</div>
+
+<!-- Examples -->
+<p style="font-weight:600; margin: 1.2rem 0 .6rem; color: var(--ink);">📖 Real Examples:</p>
+
+<div class="example">
+  <div class="example-icon">🎒</div>
+  <div>
+    <p><strong>Whose</strong> bag is this?</p>
+    <p class="note">→ You see a bag. You want to know the owner.</p>
+  </div>
+</div>
+<div class="example">
+  <div class="example-icon">🚗</div>
+  <div>
+    <p><strong>Whose</strong> car is parked outside?</p>
+    <p class="note">→ You see a car. You want to know who it belongs to.</p>
+  </div>
+</div>
+<div class="example">
+  <div class="example-icon">📱</div>
+  <div>
+    <p><strong>Whose</strong> phone is ringing?</p>
+    <p class="note">→ You hear a phone. You want to find the owner.</p>
+  </div>
+</div>
+<div class="example">
+  <div class="example-icon">🐕</div>
+  <div>
+    <p><strong>Whose</strong> dog is that?</p>
+    <p class="note">→ You see a dog. You want to know who owns it.</p>
+  </div>
+</div>
+<div class="example">
+  <div class="example-icon">👟</div>
+  <div>
+    <p><strong>Whose</strong> shoes are these?</p>
+    <p class="note">→ "Are" because shoes is plural.</p>
+  </div>
+</div>
+
+<!-- Common Mistake -->
+<div style="margin: 1.5rem 0;">
+  <div class="tip-row">
+    <div class="tip-card do">
+      <div class="tip-label">✅ Correct</div>
+      <p><strong>Whose</strong> book is this?<br><strong>Whose</strong> keys are these?</p>
+    </div>
+    <div class="tip-card dont">
+      <div class="tip-label">❌ Don't Confuse</div>
+      <p><strong>Who's</strong> = Who is / Who has<br><em>Who's there?</em> = Who is there?</p>
+    </div>
+  </div>
+  <div class="card gold-card" style="margin-top:0;">
+    <h3>⚡ Quick Trick</h3>
+    <p>If you can replace the word with <em>"who is"</em> or <em>"who has"</em>, use <strong>who's</strong>. If you're asking about a <em>belonging</em>, use <strong>whose</strong>.</p>
+  </div>
+</div>
+
+<!-- Interactive accordion -->
+<p style="font-weight:600; margin: 1.5rem 0 .7rem; color: var(--ink);">🔎 Click to explore more examples:</p>
+
+<div class="reveal-card" onclick="toggleReveal(this)">
+  <div class="reveal-header">
+    <span class="reveal-question">💼 Whose briefcase is on the table?</span>
+    <span class="reveal-toggle">+</span>
+  </div>
+  <div class="reveal-body">
+    <p>You see a briefcase on the table. You want to find the owner. The answer could be: <strong>"It's Mark's briefcase."</strong> → Mark is the owner.</p>
+  </div>
+</div>
+
+<div class="reveal-card" onclick="toggleReveal(this)">
+  <div class="reveal-header">
+    <span class="reveal-question">🏠 Whose house is the biggest on the street?</span>
+    <span class="reveal-toggle">+</span>
+  </div>
+  <div class="reveal-body">
+    <p>You're comparing houses. You want to know which person owns the biggest one. Answer: <strong>"It's the Smiths' house."</strong></p>
+  </div>
+</div>
+
+<div class="reveal-card" onclick="toggleReveal(this)">
+  <div class="reveal-header">
+    <span class="reveal-question">📚 Whose idea was that?</span>
+    <span class="reveal-toggle">+</span>
+  </div>
+  <div class="reveal-body">
+    <p>"Whose" works with ideas too — not just physical objects! You can say: <strong>"It was Sarah's idea."</strong></p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — POSSESSIVE NOUNS
+══════════════════════════════════════════════ -->
+<div class="section-header" id="poss-nouns">
+  <span class="section-num">02</span>
+  <h2>What are <em>Possessive Nouns</em>?</h2>
+</div>
+
+<div class="definition-box">
+  <div class="def-label">What is a Possessive Noun?</div>
+  <p>A possessive noun shows that <strong>something belongs to a person or thing</strong>. We make it by adding <strong>'s</strong> (apostrophe + s) to the noun.</p>
+</div>
+
+<div class="card">
+  <h3>💡 Simple Explanation</h3>
+  <p>Instead of saying <em>"the book that belongs to Maria"</em>, we simply say <em>"<strong>Maria's</strong> book."</em></p>
+  <p>The <strong>'s</strong> does all the work — it tells us who owns the book.</p>
+</div>
+
+<div class="formula">
+  <div class="f-label">How to form it</div>
+  <span class="highlight2">Owner</span> + <span class="highlight">'s</span> + <span class="highlight3">thing owned</span>
+</div>
+
+<div class="example">
+  <div class="example-icon">📖</div>
+  <div>
+    <p>the book of <strong>Maria</strong> → <strong>Maria's</strong> book</p>
+    <p class="note">→ Maria owns the book.</p>
+  </div>
+</div>
+<div class="example">
+  <div class="example-icon">🐾</div>
+  <div>
+    <p>the tail of <strong>the dog</strong> → <strong>the dog's</strong> tail</p>
+    <p class="note">→ The dog's body part.</p>
+  </div>
+</div>
+<div class="example">
+  <div class="example-icon">🏢</div>
+  <div>
+    <p>the office of <strong>the boss</strong> → <strong>the boss's</strong> office</p>
+    <p class="note">→ The boss owns the office.</p>
+  </div>
+</div>
+
+<hr class="divider" id="singular" style="margin: 2rem 0;">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2A — SINGULAR POSSESSIVE NOUNS
+══════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="section-num">2A</span>
+  <h2><em>Singular</em> Possessive Nouns</h2>
+</div>
+
+<div class="definition-box">
+  <div class="def-label">Singular = One owner</div>
+  <p>When there is <strong>one</strong> person or thing that owns something, add <strong>'s</strong> to the end of that noun.</p>
+</div>
+
+<div class="formula">
+  <div class="f-label">Rule</div>
+  One owner → add <span class="highlight">'s</span><br>
+  <span class="highlight2">the cat</span> → <span class="highlight2">the cat</span><span class="highlight">'s</span> <span class="highlight3">toy</span>
+</div>
+
+<table class="cmp-table">
+  <tr>
+    <th>Singular Noun (Owner)</th>
+    <th>Possessive Form</th>
+    <th>Example Sentence</th>
+  </tr>
+  <tr>
+    <td>girl</td>
+    <td><strong>girl's</strong></td>
+    <td>The <strong>girl's</strong> smile is beautiful.</td>
+  </tr>
+  <tr>
+    <td>teacher</td>
+    <td><strong>teacher's</strong></td>
+    <td>The <strong>teacher's</strong> desk is big.</td>
+  </tr>
+  <tr>
+    <td>James</td>
+    <td><strong>James's</strong></td>
+    <td><strong>James's</strong> car is red.</td>
+  </tr>
+  <tr>
+    <td>city</td>
+    <td><strong>city's</strong></td>
+    <td>The <strong>city's</strong> park is beautiful.</td>
+  </tr>
+  <tr>
+    <td>child</td>
+    <td><strong>child's</strong></td>
+    <td>The <strong>child's</strong> toy is on the floor.</td>
+  </tr>
+</table>
+
+<div class="card gold-card">
+  <h3>⚡ Special case: names ending in "s"</h3>
+  <p>For names that already end in <strong>s</strong> (like <em>James, Chris, Lucas</em>), you can write:</p>
+  <p>→ <strong>James's</strong> book <em>or</em> <strong>James'</strong> book — <em>both are accepted!</em></p>
+</div>
+
+<hr class="divider" id="plural" style="margin: 2rem 0;">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2B — PLURAL POSSESSIVE NOUNS
+══════════════════════════════════════════════ -->
+<div class="section-header">
+  <span class="section-num">2B</span>
+  <h2><em>Plural</em> Possessive Nouns</h2>
+</div>
+
+<div class="definition-box">
+  <div class="def-label">Plural = More than one owner</div>
+  <p>When there are <strong>two or more</strong> owners, the rule changes depending on how the plural is formed.</p>
+</div>
+
+<div class="card accent-card" style="margin-bottom: .8rem;">
+  <h3>📌 Rule 1 — Plural nouns ending in "s"</h3>
+  <p>Most plurals end in <strong>s</strong>. Just add an <strong>apostrophe ( ' )</strong> <em>after</em> the s.</p>
+</div>
+<div class="formula">
+  <div class="f-label">Rule 1</div>
+  <span class="highlight2">students</span> → <span class="highlight2">students</span><span class="highlight">'</span> <span class="highlight3">books</span> <br>
+  (no extra s — just a ' after the s)
+</div>
+
+<div class="card accent-card" style="margin-top: .8rem;">
+  <h3>📌 Rule 2 — Irregular plural nouns (do NOT end in "s")</h3>
+  <p>Some plurals are irregular — they don't end in s. For these, add <strong>'s</strong> like you would for a singular noun.</p>
+</div>
+<div class="formula">
+  <div class="f-label">Rule 2</div>
+  <span class="highlight2">children</span> → <span class="highlight2">children</span><span class="highlight">'s</span> <span class="highlight3">toys</span><br>
+  (add 's — same as singular)
+</div>
+
+<table class="cmp-table" style="margin-top:1rem;">
+  <tr>
+    <th>Type</th>
+    <th>Plural Noun</th>
+    <th>Possessive Form</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td>Regular</td>
+    <td>teachers</td>
+    <td><strong>teachers'</strong></td>
+    <td>The <strong>teachers'</strong> lounge is downstairs.</td>
+  </tr>
+  <tr>
+    <td>Regular</td>
+    <td>boys</td>
+    <td><strong>boys'</strong></td>
+    <td>The <strong>boys'</strong> team won the game.</td>
+  </tr>
+  <tr>
+    <td>Regular</td>
+    <td>parents</td>
+    <td><strong>parents'</strong></td>
+    <td>My <strong>parents'</strong> house is big.</td>
+  </tr>
+  <tr>
+    <td>Irregular</td>
+    <td>children</td>
+    <td><strong>children's</strong></td>
+    <td>The <strong>children's</strong> playground is closed.</td>
+  </tr>
+  <tr>
+    <td>Irregular</td>
+    <td>women</td>
+    <td><strong>women's</strong></td>
+    <td>The <strong>women's</strong> section is on the second floor.</td>
+  </tr>
+  <tr>
+    <td>Irregular</td>
+    <td>men</td>
+    <td><strong>men's</strong></td>
+    <td>The <strong>men's</strong> restroom is on the left.</td>
+  </tr>
+</table>
+
+<div class="card">
+  <h3>🧠 Easy Memory Trick</h3>
+  <p>Ask yourself: <em>"Does the plural already end in S?"</em></p>
+  <p>➡️ <strong>Yes</strong> → just add <strong>'</strong> (apostrophe only) &nbsp;|&nbsp; <strong>No</strong> → add <strong>'s</strong></p>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3 — POSSESSIVE PRONOUNS
+══════════════════════════════════════════════ -->
+<div class="section-header" id="poss-pronouns">
+  <span class="section-num">03</span>
+  <h2>What are <em>Possessive Pronouns</em>?</h2>
+</div>
+
+<div class="definition-box">
+  <div class="def-label">What is a Possessive Pronoun?</div>
+  <p>Possessive pronouns are words like <strong>mine, yours, his, hers, ours, theirs</strong>. They show ownership <strong>without repeating the noun</strong>.</p>
+</div>
+
+<div class="card">
+  <h3>💡 Why do we use them?</h3>
+  <p>Instead of saying: <em>"That is <strong>my book</strong>. This is <strong>your book</strong>."</em></p>
+  <p>We can say: <em>"That is <strong>mine</strong>. This is <strong>yours</strong>."</em></p>
+  <p>They make sentences <strong>shorter and more natural</strong>!</p>
+</div>
+
+<table class="cmp-table">
+  <tr>
+    <th>Person</th>
+    <th>Possessive Adjective<br><small>(used before a noun)</small></th>
+    <th>Possessive Pronoun<br><small>(replaces the noun)</small></th>
+    <th>Example</th>
+  </tr>
+  <tr><td>I</td><td>my</td><td><strong>mine</strong></td><td>This pen is <strong>mine</strong>.</td></tr>
+  <tr><td>You</td><td>your</td><td><strong>yours</strong></td><td>Is this jacket <strong>yours</strong>?</td></tr>
+  <tr><td>He</td><td>his</td><td><strong>his</strong></td><td>That car is <strong>his</strong>.</td></tr>
+  <tr><td>She</td><td>her</td><td><strong>hers</strong></td><td>The bag is <strong>hers</strong>.</td></tr>
+  <tr><td>We</td><td>our</td><td><strong>ours</strong></td><td>The house is <strong>ours</strong>.</td></tr>
+  <tr><td>They</td><td>their</td><td><strong>theirs</strong></td><td>The dog is <strong>theirs</strong>.</td></tr>
+</table>
+
+<div class="card gold-card">
+  <h3>⚡ Important!</h3>
+  <p>Possessive pronouns <strong>never use an apostrophe</strong>. <em>Never</em> write: <s>mine's</s>, <s>yours'</s>, <s>hers'</s>. These are wrong!</p>
+</div>
+
+<div class="reveal-card" onclick="toggleReveal(this)">
+  <div class="reveal-header">
+    <span class="reveal-question">🧪 See the difference: "my" vs "mine"</span>
+    <span class="reveal-toggle">+</span>
+  </div>
+  <div class="reveal-body">
+    <p><strong>"My"</strong> comes BEFORE a noun: <em>"This is <strong>my</strong> book."</em></p>
+    <p><strong>"Mine"</strong> REPLACES a noun: <em>"This book is <strong>mine</strong>."</em> or <em>"This is <strong>mine</strong>."</em></p>
+  </div>
+</div>
+
+<div class="reveal-card" onclick="toggleReveal(this)">
+  <div class="reveal-header">
+    <span class="reveal-question">🧪 Can possessive pronouns answer "whose" questions?</span>
+    <span class="reveal-toggle">+</span>
+  </div>
+  <div class="reveal-body">
+    <p><strong>Whose</strong> bag is this? → <strong>It's mine.</strong> (= It is my bag.)</p>
+    <p><strong>Whose</strong> shoes are those? → <strong>They're hers.</strong> (= They are her shoes.)</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════════
+     EXERCISES
+══════════════════════════════════════════════ -->
+<div class="section-header" id="exercises">
+  <span class="section-num">04</span>
+  <h2>Let's <em>Practice!</em></h2>
+</div>
+
+<!-- Exercise 1: Fill in the blanks -->
+<div class="exercise-block">
+  <h3><span class="ex-badge">Exercise 1</span> Fill in the blank with <strong>whose, who's</strong></h3>
+  <div class="fill-item" id="ex1-1">
+    <span>1.</span>
+    <input type="text" id="e1a" placeholder="whose / who's">
+    <span>bag is this?</span>
+  </div>
+  <div class="fill-item" id="ex1-2">
+    <span>2.</span>
+    <input type="text" id="e1b" placeholder="whose / who's">
+    <span>that girl over there?</span>
+  </div>
+  <div class="fill-item" id="ex1-3">
+    <span>3.</span>
+    <input type="text" id="e1c" placeholder="whose / who's">
+    <span>car is parked in front of the house?</span>
+  </div>
+  <div class="fill-item" id="ex1-4">
+    <span>4.</span>
+    <input type="text" id="e1d" placeholder="whose / who's">
+    <span>coming to the party tonight?</span>
+  </div>
+  <button class="check-btn" onclick="checkEx1()">✓ Check Answers</button>
+  <div class="ex-result" id="ex1-result"></div>
+</div>
+
+<!-- Exercise 2: Make it possessive -->
+<div class="exercise-block">
+  <h3><span class="ex-badge">Exercise 2</span> Write the possessive form</h3>
+  <div class="fill-item">
+    <span>1. the dog (one dog) → the</span>
+    <input type="text" id="e2a" placeholder="dog's / dogs'">
+    <span>collar</span>
+  </div>
+  <div class="fill-item">
+    <span>2. the students (many) → the</span>
+    <input type="text" id="e2b" placeholder="student's / students'">
+    <span>books</span>
+  </div>
+  <div class="fill-item">
+    <span>3. the children (irregular) → the</span>
+    <input type="text" id="e2c" placeholder="children's / childrens'">
+    <span>games</span>
+  </div>
+  <div class="fill-item">
+    <span>4. Lisa (one person) →</span>
+    <input type="text" id="e2d" placeholder="Lisa's / Lisas'">
+    <span>phone</span>
+  </div>
+  <button class="check-btn" onclick="checkEx2()">✓ Check Answers</button>
+  <div class="ex-result" id="ex2-result"></div>
+</div>
+
+<!-- Exercise 3: Possessive pronouns -->
+<div class="exercise-block">
+  <h3><span class="ex-badge">Exercise 3</span> Replace with a possessive pronoun</h3>
+  <div class="fill-item">
+    <span>1. This is <em>my</em> book. → This book is</span>
+    <input type="text" id="e3a" placeholder="mine / my">
+  </div>
+  <div class="fill-item">
+    <span>2. Those are <em>her</em> shoes. → Those shoes are</span>
+    <input type="text" id="e3b" placeholder="hers / her">
+  </div>
+  <div class="fill-item">
+    <span>3. This is <em>our</em> house. → This house is</span>
+    <input type="text" id="e3c" placeholder="ours / our">
+  </div>
+  <div class="fill-item">
+    <span>4. Those are <em>their</em> bags. → Those bags are</span>
+    <input type="text" id="e3d" placeholder="theirs / their">
+  </div>
+  <button class="check-btn" onclick="checkEx3()">✓ Check Answers</button>
+  <div class="ex-result" id="ex3-result"></div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════════
+     TEST
+══════════════════════════════════════════════ -->
+<div id="test"></div>
+<div class="test-wrap">
+  <div class="test-title">🎯 Final Test</div>
+  <div class="test-subtitle">15 questions — Choose the correct answer. Take your time!</div>
+
+  <div class="test-progress" id="test-progress"></div>
+
+  <div id="test-questions"></div>
+
+  <button class="show-results-btn" id="show-results-btn" onclick="showResults()" disabled>
+    📊 Show My Results
+  </button>
+
+  <div class="results-panel" id="results-panel">
+    <div class="score-big" id="score-display"></div>
+    <div class="score-label">out of 15 questions</div>
+    <div class="score-bar-wrap"><div class="score-bar" id="score-bar"></div></div>
+    <div class="score-message" id="score-message"></div>
+    <div class="score-breakdown">
+      <div class="breakdown-item">
+        <div class="breakdown-num g" id="correct-count">0</div>
+        <div class="breakdown-label">Correct ✅</div>
+      </div>
+      <div class="breakdown-item">
+        <div class="breakdown-num b" id="wrong-count">0</div>
+        <div class="breakdown-label">Incorrect ❌</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<footer>
+  Made for English learners everywhere &nbsp;·&nbsp; Grammar Guide &nbsp;·&nbsp; Possessives & Whose
+</footer>
+
+<script>
+/* ── REVEAL CARDS ── */
+function toggleReveal(card) {
+  card.classList.toggle('open');
+}
+
+/* ── EXERCISE CHECKING ── */
+function checkExercise(pairs, resultId) {
+  let correct = 0;
+  pairs.forEach(([inputId, answer]) => {
+    const el = document.getElementById(inputId);
+    const val = el.value.trim().toLowerCase();
+    const answers = Array.isArray(answer) ? answer : [answer];
+    if (answers.includes(val)) {
+      el.classList.remove('incorrect'); el.classList.add('correct');
+      correct++;
+    } else {
+      el.classList.remove('correct'); el.classList.add('incorrect');
+    }
+  });
+  const res = document.getElementById(resultId);
+  res.classList.add('show');
+  if (correct === pairs.length) {
+    res.className = 'ex-result show good';
+    res.textContent = `🎉 Perfect! All ${pairs.length} correct!`;
+  } else {
+    res.className = 'ex-result show bad';
+    res.textContent = `You got ${correct} out of ${pairs.length}. Try again! Red = incorrect.`;
+  }
+}
+
+function checkEx1() {
+  checkExercise([
+    ['e1a', 'whose'],
+    ['e1b', "who's"],
+    ['e1c', 'whose'],
+    ['e1d', "who's"],
+  ], 'ex1-result');
+}
+function checkEx2() {
+  checkExercise([
+    ['e2a', "dog's"],
+    ['e2b', "students'"],
+    ['e2c', "children's"],
+    ['e2d', "lisa's"],
+  ], 'ex2-result');
+}
+function checkEx3() {
+  checkExercise([
+    ['e3a', 'mine'],
+    ['e3b', 'hers'],
+    ['e3c', 'ours'],
+    ['e3d', 'theirs'],
+  ], 'ex3-result');
+}
+
+/* ── TEST ── */
+const questions = [
+  {
+    q: "_____ jacket is this on the chair?",
+    opts: ["Who's", "Whose", "Whom", "Who"],
+    ans: 1
+  },
+  {
+    q: "_____ coming to the meeting tomorrow?",
+    opts: ["Whose", "Who's", "Whom's", "Whos"],
+    ans: 1
+  },
+  {
+    q: "That is _____ book. (Maria / one owner)",
+    opts: ["Marias", "Maria'", "Maria's", "Marias'"],
+    ans: 2
+  },
+  {
+    q: "The _____ playground is on the corner. (children — irregular plural)",
+    opts: ["childrens'", "childrens", "children's", "childrens's"],
+    ans: 2
+  },
+  {
+    q: "We sat in the _____ lounge. (teachers — many teachers)",
+    opts: ["teacher's", "teachers's", "teachers'", "teacher'"],
+    ans: 2
+  },
+  {
+    q: "This phone is _____. (belongs to me)",
+    opts: ["my", "me", "mine", "I"],
+    ans: 2
+  },
+  {
+    q: "That car is _____. (belongs to him)",
+    opts: ["him", "he", "his", "him's"],
+    ans: 2
+  },
+  {
+    q: "_____ idea was it to go to the park?",
+    opts: ["Who", "Who's", "Whose", "Whom"],
+    ans: 2
+  },
+  {
+    q: "The _____ team won the trophy. (boys — regular plural)",
+    opts: ["boy's", "boys's", "boys'", "boy'"],
+    ans: 2
+  },
+  {
+    q: "Is this umbrella _____? (belongs to you)",
+    opts: ["your", "yours", "you're", "your's"],
+    ans: 1
+  },
+  {
+    q: "The _____ office is on the third floor. (boss — one boss)",
+    opts: ["boss'", "boss's", "bosses", "bos's"],
+    ans: 1
+  },
+  {
+    q: "Those seats are _____. (belong to us)",
+    opts: ["our", "we", "ours", "our's"],
+    ans: 2
+  },
+  {
+    q: "_____ the new student in class?",
+    opts: ["Whose", "Whom", "Who's", "Who"],
+    ans: 2
+  },
+  {
+    q: "The _____ section is upstairs. (women — irregular plural)",
+    opts: ["womens'", "women's", "womens", "woman's"],
+    ans: 1
+  },
+  {
+    q: "That dog over there — _____ is it?",
+    opts: ["Who", "Who's", "Whose", "Whom"],
+    ans: 2
+  }
+];
+
+const userAnswers = new Array(15).fill(null);
+let answeredCount = 0;
+
+function buildProgress() {
+  const wrap = document.getElementById('test-progress');
+  wrap.innerHTML = '';
+  for (let i = 0; i < 15; i++) {
+    const d = document.createElement('div');
+    d.className = 'prog-dot';
+    d.id = `dot-${i}`;
+    wrap.appendChild(d);
+  }
+}
+
+function buildQuestions() {
+  const wrap = document.getElementById('test-questions');
+  wrap.innerHTML = '';
+  questions.forEach((q, i) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = `q-block-${i}`;
+    block.innerHTML = `
+      <div class="q-num">Question ${i + 1} of 15</div>
+      <div class="q-text">${q.q.replace(/___+/, '<em>_____</em>')}</div>
+      <div class="options" id="opts-${i}">
+        ${q.opts.map((o, j) => `
+          <button class="opt-btn" id="opt-${i}-${j}" onclick="selectAnswer(${i},${j})">
+            ${String.fromCharCode(65+j)}. ${o}
+          </button>`).join('')}
+      </div>
+    `;
+    wrap.appendChild(block);
+  });
+}
+
+function selectAnswer(qIdx, optIdx) {
+  if (userAnswers[qIdx] !== null) return;
+  userAnswers[qIdx] = optIdx;
+
+  const block = document.getElementById(`q-block-${qIdx}`);
+  block.classList.add('answered');
+
+  const correct = questions[qIdx].ans;
+  for (let j = 0; j < questions[qIdx].opts.length; j++) {
+    const btn = document.getElementById(`opt-${qIdx}-${j}`);
+    btn.disabled = true;
+    if (j === optIdx && j === correct) btn.classList.add('correct-ans');
+    else if (j === optIdx) btn.classList.add('wrong-ans');
+    else if (j === correct) btn.classList.add('correct-ans');
+  }
+
+  const dot = document.getElementById(`dot-${qIdx}`);
+  dot.classList.add('answered');
+
+  answeredCount++;
+  if (answeredCount === 15) {
+    document.getElementById('show-results-btn').disabled = false;
+  }
+}
+
+function showResults() {
+  let correct = 0;
+  userAnswers.forEach((ans, i) => {
+    if (ans === questions[i].ans) correct++;
+    const dot = document.getElementById(`dot-${i}`);
+    dot.classList.remove('answered');
+    if (ans === questions[i].ans) dot.classList.add('correct');
+    else dot.classList.add('wrong');
+  });
+
+  const panel = document.getElementById('results-panel');
+  panel.classList.add('show');
+
+  document.getElementById('score-display').innerHTML = `<span>${correct}</span> / 15`;
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('wrong-count').textContent = 15 - correct;
+
+  const pct = Math.round((correct / 15) * 100);
+  setTimeout(() => {
+    document.getElementById('score-bar').style.width = pct + '%';
+  }, 200);
+
+  let msg = '';
+  if (correct === 15) msg = '🏆 Perfect score! You are a possessives master!';
+  else if (correct >= 12) msg = '🌟 Excellent! Almost perfect — great job!';
+  else if (correct >= 9) msg = '👍 Good work! Review the topics you missed.';
+  else if (correct >= 6) msg = '📖 Keep practicing — you\'re getting there!';
+  else msg = '💪 Don\'t give up! Go back and review the lesson.';
+  document.getElementById('score-message').textContent = msg;
+
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.getElementById('show-results-btn').style.display = 'none';
+}
+
+buildProgress();
+buildQuestions();
+</script>
+</body>
+</html>
